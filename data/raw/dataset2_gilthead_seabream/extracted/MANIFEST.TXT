@@ -1,0 +1,3 @@
+1-2019 SIMTAP data fish individual.tab (text/tab-separated-values) 21820 bytes.
+2-2019 SIMTAP data fish group.tab (text/tab-separated-values) 2545 bytes.
+3-2019 SIMTAP quantities of feed delivered.tab (text/tab-separated-values) 3484 bytes.

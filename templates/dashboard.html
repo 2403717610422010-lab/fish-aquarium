@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block header %}Aquarium Feeding Overview{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="aqua-card aqua-stat p-3">
+      <div class="small text-muted">Total Aquariums</div>
+      <div class="fs-2 fw-bold text-primary">{{ total_aquariums }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="aqua-card aqua-stat teal p-3">
+      <div class="small text-muted">Total Fish Population</div>
+      <div class="fs-2 fw-bold text-info">{{ total_fish }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="aqua-card aqua-stat deep p-3">
+      <div class="small text-muted">Fish Species Count</div>
+      <div class="fs-2 fw-bold" style="color:#06374f;">{{ species_count }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="aqua-card aqua-stat teal p-3">
+      <div class="small text-muted">Daily Recommended Feed</div>
+      <div class="fs-2 fw-bold text-success">{{ total_daily_rec }} <span class="fs-6">g/day</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-7">
+    <div class="aqua-card p-3 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="fw-bold mb-0"><i class="bi bi-bar-chart-line me-1 text-info"></i>Recommended vs Actual Feed (Recent Days)</h6>
+        <a href="{{ url_for('feeding_analysis') }}" class="btn btn-sm btn-outline-primary">Full Analysis</a>
+      </div>
+      <canvas id="dashFeedChart" height="145"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="aqua-card p-3 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="fw-bold mb-0"><i class="bi bi-alarm me-1 text-info"></i>Upcoming Feeding Schedules</h6>
+        <a href="{{ url_for('feeding_schedule') }}" class="btn btn-sm btn-outline-info">Manage</a>
+      </div>
+      <div class="list-group list-group-flush">
+        {% for sc in schedules[:6] %}
+        <div class="list-group-item px-0 d-flex justify-content-between align-items-center">
+          <div>
+            <span class="badge bg-info text-dark me-2">{{ sc.feed_time }}</span>
+            <strong>{{ sc.aquarium_name }}</strong>
+            <div class="small text-muted">{{ sc.label }} · {{ sc.feed_type }}</div>
+          </div>
+          <span class="fw-bold text-primary">{{ sc.recommended_qty_g }} g</span>
+        </div>
+        {% else %}
+        <div class="text-muted small py-3">No active schedules yet.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="aqua-card p-3">
+      <h6 class="fw-bold mb-3"><i class="bi bi-box-seam me-1 text-info"></i>Aquarium-Wise Daily Targets</h6>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr><th>Aquarium</th><th>Volume</th><th>Temp / pH</th><th>Fish</th><th>Rec. Feed</th></tr>
+          </thead>
+          <tbody>
+            {% for a in aq_summaries %}
+            <tr>
+              <td class="fw-semibold">{{ a.name }}</td>
+              <td>{{ a.volume_l }} L</td>
+              <td>{{ a.temp_c }}°C / {{ a.ph }}</td>
+              <td>{{ a.fish_count }}</td>
+              <td class="fw-bold text-success">{{ a.daily_rec_g }} g/day</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="aqua-card p-3">
+      <h6 class="fw-bold mb-3"><i class="bi bi-clock-history me-1 text-info"></i>Recent Feeding Activity</h6>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr><th>Date</th><th>Aquarium</th><th>Rec (g)</th><th>Actual (g)</th><th>Uneaten (g)*</th></tr>
+          </thead>
+          <tbody>
+            {% for l in recent_logs[:6] %}
+            <tr>
+              <td>{{ l.fed_date }} {{ l.fed_time }}</td>
+              <td>{{ l.aquarium_name }}</td>
+              <td>{{ l.recommended_qty_g }}</td>
+              <td>{{ l.actual_qty_g }}</td>
+              <td>{{ l.uneaten_qty_g }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="small text-muted mt-2">* Uneaten food quantities are user-entered unless an external sensor is connected.</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const dashData = {{ daily_chart | tojson }};
+new Chart(document.getElementById('dashFeedChart'), {
+  type: 'bar',
+  data: {
+    labels: dashData.map(d => d.fed_date),
+    datasets: [
+      { label: 'Recommended (g)', data: dashData.map(d => d.rec_g), backgroundColor: 'rgba(14,165,233,0.7)' },
+      { label: 'Actual Fed (g)', data: dashData.map(d => d.act_g), backgroundColor: 'rgba(20,184,166,0.8)' },
+      { label: 'Uneaten (g)', data: dashData.map(d => d.uneaten_g), backgroundColor: 'rgba(239,68,68,0.65)' }
+    ]
+  },
+  options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+});
+</script>
+{% endblock %}

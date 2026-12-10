@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Feeding Schedule{% endblock %}
+{% block header %}Feeding Schedules & Reminders{% endblock %}
+{% block content %}
+{% if due_reminders %}
+<div class="alert alert-info d-flex align-items-center justify-content-between mb-4">
+  <div>
+    <i class="bi bi-bell-fill me-2 fs-5"></i>
+    <strong>Feeding Reminder ({{ due_reminders|length }} due now):</strong>
+    {% for r in due_reminders %}
+      <span class="badge bg-primary ms-1">{{ r.aquarium_name }} @ {{ r.feed_time }} ({{ r.recommended_qty_g }} g)</span>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="aqua-card p-3">
+      <h6 class="fw-bold mb-3"><i class="bi bi-calendar-plus me-1 text-info"></i>Add Feeding Schedule</h6>
+      <form method="POST" action="{{ url_for('add_schedule') }}">
+        <div class="mb-2">
+          <label class="form-label small">Aquarium</label>
+          <select name="aquarium_id" class="form-select form-select-sm" required>
+            {% for a in aquariums %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="row g-2 mb-2">
+          <div class="col-5">
+            <label class="form-label small">Time</label>
+            <input type="time" name="feed_time" class="form-control form-control-sm" value="08:30" required>
+          </div>
+          <div class="col-7">
+            <label class="form-label small">Session Label</label>
+            <input type="text" name="label" class="form-control form-control-sm" value="Morning Feed" required>
+          </div>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-5">
+            <label class="form-label small">Rec Qty (g)</label>
+            <input type="number" step="0.01" name="recommended_qty_g" class="form-control form-control-sm" value="1.5" required>
+          </div>
+          <div class="col-7">
+            <label class="form-label small">Feed Type</label>
+            <input type="text" name="feed_type" class="form-control form-control-sm" value="Flakes / Pellets" required>
+          </div>
+        </div>
+        <button class="btn btn-aqua btn-sm w-100">Save Schedule</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="aqua-card p-3">
+      <h6 class="fw-bold mb-3"><i class="bi bi-list-check me-1 text-info"></i>Daily Feeding Schedule (All Aquariums)</h6>
+      <div class="table-responsive">
+        <table class="table align-middle table-sm">
+          <thead>
+            <tr><th>Time</th><th>Aquarium</th><th>Session</th><th>Rec (g)</th><th>Today Status</th><th>Complete & Log</th><th></th></tr>
+          </thead>
+          <tbody>
+            {% for sc in schedules %}
+            <tr>
+              <td><span class="badge bg-info text-dark">{{ sc.feed_time }}</span></td>
+              <td class="fw-semibold">{{ sc.aquarium_name }}</td>
+              <td class="small">{{ sc.label }}<br><span class="text-muted">{{ sc.feed_type }}</span></td>
+              <td class="fw-bold text-primary">{{ sc.recommended_qty_g }} g</td>
+              <td>
+                {% if sc.completed_today %}
+                  <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Completed</span>
+                {% elif sc.is_due %}
+                  <span class="badge bg-warning text-dark"><i class="bi bi-bell me-1"></i>Due Now</span>
+                {% else %}
+                  <span class="badge bg-light text-dark border">Scheduled</span>
+                {% endif %}
+              </td>
+              <td>
+                <form method="POST" action="{{ url_for('complete_schedule', sched_id=sc.id) }}" class="d-flex gap-1 align-items-center">
+                  <input type="number" step="0.01" name="actual_qty_g" class="form-control form-control-sm" style="width:70px;" value="{{ sc.recommended_qty_g }}" title="Actual Fed (g)" required>
+                  <input type="number" step="0.01" name="uneaten_qty_g" class="form-control form-control-sm" style="width:65px;" value="0.0" title="User-Entered Uneaten (g)" required>
+                  <button class="btn btn-sm btn-success" title="Mark Completed"><i class="bi bi-check-lg"></i></button>
+                </form>
+              </td>
+              <td>
+                <form method="POST" action="{{ url_for('delete_schedule', sched_id=sc.id) }}">
+                  <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="small text-muted mt-2">
+        <i class="bi bi-info-circle me-1"></i>Input boxes: <strong>[Actual Fed g]</strong> and <strong>[Uneaten g]</strong>. Uneaten food quantities are user-entered observations unless a sensor is connected.
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

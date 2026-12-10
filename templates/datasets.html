@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Dataset Information{% endblock %}
+{% block header %}Dataset Integration, Transparency & Downloads{% endblock %}
+{% block content %}
+<div class="alert alert-danger small">
+  <i class="bi bi-exclamation-octagon me-1"></i>
+  <strong>Dataset 1 Access Failure Reported:</strong> <code>{{ summary.ds1_access_error.url }}</code> failed with
+  <code>{{ summary.ds1_access_error.error }}</code>.
+  Replaced transparently with genuine scientific ornamental species-care reference records from
+  <strong>{{ summary.ds1_access_error.fallback_source }}</strong> (no fabricated feed quantity/frequency targets).
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-2"><div class="aqua-card p-3 text-center"><div class="small text-muted">Raw Combined</div><div class="fs-4 fw-bold">{{ summary.counts.raw_combined }}</div></div></div>
+  <div class="col-md-2"><div class="aqua-card p-3 text-center"><div class="small text-muted">Cleaned Genuine</div><div class="fs-4 fw-bold text-primary">{{ summary.counts.cleaned_integrated }}</div></div></div>
+  <div class="col-md-2"><div class="aqua-card p-3 text-center"><div class="small text-muted">Ornamental Ref</div><div class="fs-4 fw-bold text-info">{{ summary.counts.ornamental_reference }}</div></div></div>
+  <div class="col-md-2"><div class="aqua-card p-3 text-center"><div class="small text-muted">Food-Fish Exp/Farm</div><div class="fs-4 fw-bold text-success">{{ summary.counts.experimental_food_fish }}</div></div></div>
+  <div class="col-md-2"><div class="aqua-card p-3 text-center"><div class="small text-muted">Retracted Excluded</div><div class="fs-4 fw-bold text-danger">{{ summary.counts.fwi_retracted_excluded }}</div></div></div>
+  <div class="col-md-2"><div class="aqua-card p-3 text-center"><div class="small text-muted">Synthetic (Isolated)</div><div class="fs-4 fw-bold text-secondary">{{ summary.counts.synthetic_testing }}</div></div></div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-6">
+    <div class="aqua-card p-3 h-100">
+      <h6 class="fw-bold mb-3"><i class="bi bi-download me-1 text-info"></i>Download Processed Datasets & Reports</h6>
+      <div class="list-group list-group-flush">
+        {% for f in files_meta %}
+        <div class="list-group-item px-0 d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fw-semibold small">{{ f.label }}</div>
+            <div class="text-muted" style="font-size:0.78rem;"><code>{{ f.filename }}</code> · {{ f.size_kb }} KB</div>
+          </div>
+          {% if f.exists %}
+          <a href="{{ url_for('download_dataset', filename=f.filename) }}" class="btn btn-sm btn-outline-primary">
+            <i class="bi bi-file-earmark-arrow-down"></i> Download
+          </a>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="aqua-card p-3 h-100">
+      <h6 class="fw-bold mb-2"><i class="bi bi-bar-chart me-1 text-info"></i>Missingness Across 17 Standardized Attributes (Cleaned Genuine)</h6>
+      <canvas id="missChart" height="220"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="aqua-card p-3">
+  <h6 class="fw-bold mb-2">Isolated Synthetic Testing Dataset Preview (<code>synthetic_testing_dataset.csv</code> — Testing Only)</h6>
+  <div class="table-responsive">
+    <table class="table table-sm mb-0">
+      <thead>
+        <tr><th>Record ID</th><th>Species</th><th>Fish Count</th><th>Avg Wt (g)</th><th>Temp (°C)</th><th>Offered (g/day)</th><th>Freq</th><th>Data Type</th></tr>
+      </thead>
+      <tbody>
+        {% for r in syn_preview %}
+        <tr>
+          <td><code>{{ r['Record ID'] }}</code></td>
+          <td>{{ r['Fish Species'] }}</td>
+          <td>{{ r['Fish Count'] }}</td>
+          <td>{{ r['Average Body Weight (g)'] }}</td>
+          <td>{{ r['Water Temperature (°C)'] }}</td>
+          <td>{{ r['Recommended Feed Quantity (g/day)'] }}</td>
+          <td>{{ r['Recommended Feeding Frequency (times/day)'] }}</td>
+          <td><span class="badge bg-secondary">{{ r['Data Type'] }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const missData = {{ summary.missing_report_cleaned | tojson }};
+new Chart(document.getElementById('missChart'), {
+  type: 'bar',
+  data: {
+    labels: missData.map(m => m.Attribute),
+    datasets: [{ label: 'Missing %', data: missData.map(m => m.Missing_Pct), backgroundColor: '#0b6e99' }]
+  },
+  options: { indexAxis: 'y', scales: { x: { min: 0, max: 100 } }, plugins: { legend: { display: false } } }
+});
+</script>
+{% endblock %}

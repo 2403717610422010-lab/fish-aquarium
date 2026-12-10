@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% block title %}Feeding Analysis{% endblock %}
+{% block header %}Feeding Analysis & Analytics Dashboard{% endblock %}
+{% block content %}
+<div class="alert alert-info py-2 small d-flex justify-content-between align-items-center flex-wrap gap-2">
+  <span><i class="bi bi-eye me-1"></i><strong>Measurement Transparency:</strong> Uneaten food observations are <strong>user-entered</strong> unless an external optical/acoustic feeding sensor is connected.</span>
+  <form method="GET" class="d-flex gap-2">
+    <select name="aquarium_id" class="form-select form-select-sm" onchange="this.form.submit()">
+      <option value="all" {% if aq_filter=='all' %}selected{% endif %}>All Aquariums</option>
+      {% for a in aquariums %}
+      <option value="{{ a.id }}" {% if aq_filter==a.id|string %}selected{% endif %}>{{ a.name }}</option>
+      {% endfor %}
+    </select>
+    <select name="period" class="form-select form-select-sm" onchange="this.form.submit()">
+      <option value="daily" {% if period=='daily' %}selected{% endif %}>Daily Report</option>
+      <option value="weekly" {% if period=='weekly' %}selected{% endif %}>Weekly Report</option>
+      <option value="monthly" {% if period=='monthly' %}selected{% endif %}>Monthly Report</option>
+    </select>
+  </form>
+</div>
+
+<!-- 6 Interactive Charts -->
+<div class="row g-4 mb-4">
+  <div class="col-lg-6">
+    <div class="aqua-card p-3">
+      <h6 class="fw-bold mb-2">1. Recommended vs Actual Feed Over Time (g)</h6>
+      <canvas id="recVsActChart" height="150"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="aqua-card p-3">
+      <h6 class="fw-bold mb-2">2. Uneaten Food Trends (User-Entered g)</h6>
+      <canvas id="uneatenChart" height="150"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="aqua-card p-3">
+      <h6 class="fw-bold mb-2">3. Aquarium-Wise Feeding Comparison (g)</h6>
+      <canvas id="aqCompChart" height="150"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="aqua-card p-3">
+      <h6 class="fw-bold mb-2">4. Fish Growth Over Time (Avg Body Weight g)</h6>
+      <canvas id="growthChart" height="150"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="aqua-card p-3">
+      <h6 class="fw-bold mb-2">5. Feeding Sessions Frequency per Period</h6>
+      <canvas id="freqChart" height="140"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="aqua-card p-3">
+      <h6 class="fw-bold mb-2">Log Manual Feeding Observation</h6>
+      <form method="POST" action="{{ url_for('log_manual_feeding') }}" class="row g-2">
+        <div class="col-md-6">
+          <label class="form-label small">Aquarium</label>
+          <select name="aquarium_id" class="form-select form-select-sm">
+            {% for a in aquariums %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">Date</label>
+          <input type="date" name="fed_date" class="form-control form-control-sm" value="{{ today_str }}">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">Time</label>
+          <input type="time" name="fed_time" class="form-control form-control-sm" value="{{ now_hhmm }}">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small">Actual Feed (g)</label>
+          <input type="number" step="0.01" name="actual_qty_g" class="form-control form-control-sm" value="2.0" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small">Uneaten Food (g, user-entered)</label>
+          <input type="number" step="0.01" name="uneaten_qty_g" class="form-control form-control-sm" value="0.0" required>
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+          <button class="btn btn-aqua btn-sm w-100">Record Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Report Table with Overfeeding / Underfeeding Indicators -->
+<div class="aqua-card p-3">
+  <h6 class="fw-bold mb-3">{{ period|capitalize }} Feeding Report & Warning Indicators</h6>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle">
+      <thead>
+        <tr><th>Period</th><th>Sessions</th><th>Recommended (g)</th><th>Actual (g)</th><th>Uneaten (g)*</th><th>Uneaten %</th><th>Status Indicator</th></tr>
+      </thead>
+      <tbody>
+        {% for r in report_rows %}
+        <tr>
+          <td class="fw-semibold">{{ r.period }}</td>
+          <td>{{ r.sessions }}</td>
+          <td>{{ r.recommended_g }}</td>
+          <td>{{ r.actual_g }}</td>
+          <td>{{ r.uneaten_g }}</td>
+          <td>{{ r.uneaten_pct }}%</td>
+          <td>
+            {% if 'Overfeeding' in r.status %}
+              <span class="badge bg-danger"><i class="bi bi-exclamation-octagon me-1"></i>{{ r.status }}</span>
+            {% elif 'Underfeeding' in r.status %}
+              <span class="badge bg-warning text-dark"><i class="bi bi-exclamation-triangle me-1"></i>{{ r.status }}</span>
+            {% else %}
+              <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>{{ r.status }}</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const series = {{ chart_series | tojson }};
+const aqComp = {{ aq_comparison | tojson }};
+const growthRows = {{ growth_rows | tojson }};
+
+new Chart(document.getElementById('recVsActChart'), {
+  type: 'line',
+  data: {
+    labels: series.map(s => s.period),
+    datasets: [
+      { label: 'Recommended (g)', data: series.map(s => s.recommended_g), borderColor: '#0284c7', backgroundColor: 'rgba(2,132,199,0.1)', tension: 0.25 },
+      { label: 'Actual (g)', data: series.map(s => s.actual_g), borderColor: '#14b8a6', backgroundColor: 'rgba(20,184,166,0.1)', tension: 0.25 }
+    ]
+  }
+});
+
+new Chart(document.getElementById('uneatenChart'), {
+  type: 'bar',
+  data: {
+    labels: series.map(s => s.period),
+    datasets: [{ label: 'Uneaten Food (g)', data: series.map(s => s.uneaten_g), backgroundColor: 'rgba(239,68,68,0.65)' }]
+  }
+});
+
+new Chart(document.getElementById('aqCompChart'), {
+  type: 'bar',
+  data: {
+    labels: aqComp.map(a => a.aquarium_name),
+    datasets: [
+      { label: 'Recommended (g)', data: aqComp.map(a => a.rec_g), backgroundColor: '#0ea5e9' },
+      { label: 'Actual (g)', data: aqComp.map(a => a.act_g), backgroundColor: '#14b8a6' },
+      { label: 'Uneaten (g)', data: aqComp.map(a => a.uneaten_g), backgroundColor: '#f43f5e' }
+    ]
+  }
+});
+
+const spGroups = {};
+growthRows.forEach(g => {
+  if (!spGroups[g.species_name]) spGroups[g.species_name] = [];
+  spGroups[g.species_name].push({ x: g.recorded_date, y: g.avg_body_weight_g });
+});
+const colors = ['#0284c7', '#14b8a6', '#f97316', '#8b5cf6'];
+const allDates = [...new Set(growthRows.map(g => g.recorded_date))].sort();
+new Chart(document.getElementById('growthChart'), {
+  type: 'line',
+  data: {
+    labels: allDates,
+    datasets: Object.keys(spGroups).map((sp, i) => ({
+      label: sp + ' (g)',
+      data: allDates.map(dt => {
+        const hit = spGroups[sp].find(p => p.x === dt);
+        return hit ? hit.y : null;
+      }),
+      borderColor: colors[i % colors.length],
+      spanGaps: true,
+      tension: 0.2
+    }))
+  }
+});
+
+new Chart(document.getElementById('freqChart'), {
+  type: 'bar',
+  data: {
+    labels: series.map(s => s.period),
+    datasets: [{ label: 'Feeding Sessions Count', data: series.map(s => s.sessions), backgroundColor: '#0b4f6c' }]
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,366 @@
+{
+  "model_a": {
+    "status": "TRAINED_FOOD_FISH_ONLY",
+    "domain_warning": "Trained strictly on genuine Food-Fish experimental & farm pond records (Gilthead Seabream, Rohu, Catla, Roopchand). NOT validated for ornamental aquarium fish.",
+    "split_strategy": "GroupShuffleSplit (80/20) grouped by Aquarium/Pond ID (no tank/pond leakage)",
+    "feature_columns": [
+      "Fish Species",
+      "Fish Count",
+      "Average Body Weight (g)",
+      "Growth Stage",
+      "Water Temperature (\u00b0C)",
+      "pH Level",
+      "Dissolved Oxygen (mg/L)",
+      "Tank Volume (L)",
+      "Feed Type"
+    ],
+    "target_column": "Recommended Feed Quantity (g/day)",
+    "dataset_breakdown": {
+      "FWI Farm Data India (ARA Program)": 3349,
+      "SIMTAP Gilthead Seabream Feeding & Growth": 117
+    },
+    "best_model": "Random Forest Regression",
+    "model_comparison": [
+      {
+        "model": "Random Forest Regression",
+        "mae_g_day": 176314.76,
+        "rmse_g_day": 273241.64,
+        "r2": 0.6927,
+        "train_rows": 2826,
+        "test_rows": 640,
+        "train_groups": 204,
+        "test_groups": 52
+      },
+      {
+        "model": "Decision Tree Regression",
+        "mae_g_day": 216039.31,
+        "rmse_g_day": 327625.99,
+        "r2": 0.5582,
+        "train_rows": 2826,
+        "test_rows": 640,
+        "train_groups": 204,
+        "test_groups": 52
+      },
+      {
+        "model": "XGBoost Regression",
+        "mae_g_day": 179814.0,
+        "rmse_g_day": 276394.75,
+        "r2": 0.6856,
+        "train_rows": 2826,
+        "test_rows": 640,
+        "train_groups": 204,
+        "test_groups": 52
+      }
+    ],
+    "feed_rate_model_metrics": {
+      "model": "Random Forest (% Body Weight/Day)",
+      "mae_pct_bw": 1.3037,
+      "rmse_pct_bw": 1.9941,
+      "r2": 0.2848,
+      "rows_used": 3425
+    },
+    "sample_predictions": [
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_0ac139b5",
+        "actual_g_day": 1500000.0,
+        "predicted_g_day": 1613629.81,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_048a77e9",
+        "actual_g_day": 80000.0,
+        "predicted_g_day": 207008.73,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_3eab831e",
+        "actual_g_day": 150000.0,
+        "predicted_g_day": 273952.74,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_50841581",
+        "actual_g_day": 250000.0,
+        "predicted_g_day": 481288.76,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_fdcc3d9a",
+        "actual_g_day": 650000.0,
+        "predicted_g_day": 764555.6,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_31503b0c",
+        "actual_g_day": 1750000.0,
+        "predicted_g_day": 1678509.39,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_b8e096b3",
+        "actual_g_day": 1500000.0,
+        "predicted_g_day": 1725960.49,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_c2394795",
+        "actual_g_day": 150000.0,
+        "predicted_g_day": 370792.4,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_9103673b",
+        "actual_g_day": 50000.0,
+        "predicted_g_day": 112650.96,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_1fcb01f6",
+        "actual_g_day": 200000.0,
+        "predicted_g_day": 228533.07,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_163f5bc2",
+        "actual_g_day": 1000000.0,
+        "predicted_g_day": 1091450.07,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_957cbe38",
+        "actual_g_day": 500000.0,
+        "predicted_g_day": 444571.07,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_d8a0ad32",
+        "actual_g_day": 1350000.0,
+        "predicted_g_day": 1807150.35,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_163f5bc2",
+        "actual_g_day": 1000000.0,
+        "predicted_g_day": 1118872.02,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_d8a0ad32",
+        "actual_g_day": 1350000.0,
+        "predicted_g_day": 1784091.11,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_7129732d",
+        "actual_g_day": 1000000.0,
+        "predicted_g_day": 1281354.9,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_09faa72c",
+        "actual_g_day": 800000.0,
+        "predicted_g_day": 516177.44,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_d891f276",
+        "actual_g_day": 850000.0,
+        "predicted_g_day": 914060.01,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_0ac139b5",
+        "actual_g_day": 1600000.0,
+        "predicted_g_day": 1474108.27,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_9103673b",
+        "actual_g_day": 25000.0,
+        "predicted_g_day": 97344.4,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_1fcb01f6",
+        "actual_g_day": 50000.0,
+        "predicted_g_day": 153790.33,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_31503b0c",
+        "actual_g_day": 1250000.0,
+        "predicted_g_day": 1725825.44,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_b8e096b3",
+        "actual_g_day": 1250000.0,
+        "predicted_g_day": 1661546.74,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_50841581",
+        "actual_g_day": 1000000.0,
+        "predicted_g_day": 852732.49,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_163f5bc2",
+        "actual_g_day": 300000.0,
+        "predicted_g_day": 856683.69,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_9103673b",
+        "actual_g_day": 25000.0,
+        "predicted_g_day": 97356.74,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_1fcb01f6",
+        "actual_g_day": 50000.0,
+        "predicted_g_day": 153980.52,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_3eab831e",
+        "actual_g_day": 250000.0,
+        "predicted_g_day": 436551.89,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_d8a0ad32",
+        "actual_g_day": 1000000.0,
+        "predicted_g_day": 1798571.01,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_3eab831e",
+        "actual_g_day": 200000.0,
+        "predicted_g_day": 442558.73,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_d8a0ad32",
+        "actual_g_day": 1000000.0,
+        "predicted_g_day": 1810234.0,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_957cbe38",
+        "actual_g_day": 500000.0,
+        "predicted_g_day": 413917.96,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_4f79fc8d",
+        "actual_g_day": 800000.0,
+        "predicted_g_day": 732144.74,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_31afc592",
+        "actual_g_day": 1000000.0,
+        "predicted_g_day": 877611.84,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_fdcc3d9a",
+        "actual_g_day": 550000.0,
+        "predicted_g_day": 807013.98,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_c2394795",
+        "actual_g_day": 250000.0,
+        "predicted_g_day": 427529.53,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_32b91757",
+        "actual_g_day": 250000.0,
+        "predicted_g_day": 339355.65,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_d891f276",
+        "actual_g_day": 850000.0,
+        "predicted_g_day": 1080605.19,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_09faa72c",
+        "actual_g_day": 800000.0,
+        "predicted_g_day": 603090.51,
+        "data_type": "real_farm_pond"
+      },
+      {
+        "species": "Catla-Rohu Polyculture",
+        "tank_id": "ara2_0ac139b5",
+        "actual_g_day": 1600000.0,
+        "predicted_g_day": 1473988.13,
+        "data_type": "real_farm_pond"
+      }
+    ]
+  },
+  "model_b": {
+    "status": "DATA_INSUFFICIENT",
+    "reason": "Only 1 unique feeding-frequency class (2 times/day, n=36 from MedAID Task 212) exists across all genuine non-synthetic datasets. FWI Farm Data India and SIMTAP do not report daily meal counts, and FishBase ornamental reference records contain no feeding frequency targets. Per project scientific rules, no fabricated classifier was trained.",
+    "genuine_labeled_rows": 36,
+    "genuine_class_distribution": {
+      "2.0": 36
+    },
+    "fallback_in_app": "Species-specific and life-stage ornamental feeding frequency guidelines (e.g., Juvenile 2-3x/day, Adult 1-2x/day).",
+    "synthetic_pipeline_test": {
+      "warning": "SYNTHETIC PIPELINE VERIFICATION ONLY (databasesample.com) \u2014 NOT SCIENTIFIC EVIDENCE",
+      "rows": 200,
+      "class_distribution": {
+        "2": 184,
+        "1": 16
+      },
+      "accuracy": 0.92,
+      "precision_weighted": 0.8464,
+      "recall_weighted": 0.92,
+      "f1_weighted": 0.8817
+    }
+  }
+}

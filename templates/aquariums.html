@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Aquarium Management{% endblock %}
+{% block header %}Multi-Aquarium Management{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="aqua-card p-3">
+      <h6 class="fw-bold mb-3"><i class="bi bi-plus-circle me-1 text-info"></i>Add New Aquarium</h6>
+      <form method="POST" action="{{ url_for('add_aquarium') }}">
+        <div class="mb-2">
+          <label class="form-label small">Aquarium Name</label>
+          <input type="text" name="name" class="form-control form-control-sm" placeholder="e.g. Living Room Planted Tank" required>
+        </div>
+        <div class="row g-2 mb-2">
+          <div class="col-6">
+            <label class="form-label small">Tank Volume (L)</label>
+            <input type="number" step="0.1" name="tank_volume_l" class="form-control form-control-sm" value="75" required>
+          </div>
+          <div class="col-6">
+            <label class="form-label small">Water Temp (°C)</label>
+            <input type="number" step="0.1" name="water_temp_c" class="form-control form-control-sm" value="25.0" required>
+          </div>
+        </div>
+        <div class="row g-2 mb-2">
+          <div class="col-4">
+            <label class="form-label small">pH Level</label>
+            <input type="number" step="0.1" name="ph_level" class="form-control form-control-sm" value="7.0" required>
+          </div>
+          <div class="col-4">
+            <label class="form-label small">DO (mg/L)</label>
+            <input type="number" step="0.1" name="dissolved_oxygen_mg_l" class="form-control form-control-sm" value="7.5" required>
+          </div>
+          <div class="col-4">
+            <label class="form-label small">NH₃ (mg/L)</label>
+            <input type="number" step="0.01" name="ammonia_mg_l" class="form-control form-control-sm" value="0.0" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small">Notes</label>
+          <input type="text" name="notes" class="form-control form-control-sm" placeholder="Filter, plants, setup details">
+        </div>
+        <button class="btn btn-aqua btn-sm w-100">Create Aquarium</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="row g-3">
+      {% for item in aquariums %}
+      {% set aq = item.aq %}
+      <div class="col-12">
+        <div class="aqua-card p-3">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+              <h5 class="fw-bold mb-1 text-primary">{{ aq.name }}</h5>
+              <div class="small text-muted">
+                Volume: <strong>{{ aq.tank_volume_l }} L</strong> ·
+                Temp: <strong>{{ aq.water_temp_c }}°C</strong> ·
+                pH: <strong>{{ aq.ph_level }}</strong> ·
+                DO: <strong>{{ aq.dissolved_oxygen_mg_l }} mg/L</strong> ·
+                Ammonia: <strong>{{ aq.ammonia_mg_l }} mg/L</strong>
+              </div>
+              <div class="mt-2">
+                <span class="badge badge-aqua me-1">{{ item.fish_count }} Fish</span>
+                <span class="badge bg-success-subtle text-success me-1">Daily Target: {{ item.daily_rec_g }} g/day</span>
+                <span class="badge bg-light text-dark border">{{ item.schedules|length }} Schedules · {{ item.logs_count }} History Logs</span>
+              </div>
+              {% if item.species_list %}
+              <div class="small mt-2 text-muted">Species: {{ item.species_list | join(', ') }}</div>
+              {% endif %}
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#editAq{{ aq.id }}">
+                <i class="bi bi-pencil"></i> Edit
+              </button>
+              <form method="POST" action="{{ url_for('delete_aquarium', aq_id=aq.id) }}" onsubmit="return confirm('Delete this aquarium and its fish/logs?');">
+                <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+              </form>
+            </div>
+          </div>
+
+          <div class="collapse mt-3 border-top pt-3" id="editAq{{ aq.id }}">
+            <form method="POST" action="{{ url_for('edit_aquarium', aq_id=aq.id) }}" class="row g-2">
+              <div class="col-md-4"><input type="text" name="name" class="form-control form-control-sm" value="{{ aq.name }}" required></div>
+              <div class="col-md-2"><input type="number" step="0.1" name="tank_volume_l" class="form-control form-control-sm" value="{{ aq.tank_volume_l }}" required></div>
+              <div class="col-md-2"><input type="number" step="0.1" name="water_temp_c" class="form-control form-control-sm" value="{{ aq.water_temp_c }}" required></div>
+              <div class="col-md-2"><input type="number" step="0.1" name="ph_level" class="form-control form-control-sm" value="{{ aq.ph_level }}" required></div>
+              <div class="col-md-2"><input type="number" step="0.1" name="dissolved_oxygen_mg_l" class="form-control form-control-sm" value="{{ aq.dissolved_oxygen_mg_l }}" required></div>
+              <div class="col-md-3"><input type="number" step="0.01" name="ammonia_mg_l" class="form-control form-control-sm" value="{{ aq.ammonia_mg_l }}" required></div>
+              <div class="col-md-7"><input type="text" name="notes" class="form-control form-control-sm" value="{{ aq.notes }}"></div>
+              <div class="col-md-2"><button class="btn btn-sm btn-aqua w-100">Save</button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <div class="col-12"><div class="aqua-card p-4 text-center text-muted">No aquariums added yet.</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

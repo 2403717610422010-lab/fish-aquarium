@@ -1,0 +1,101 @@
+:root {
+  --aqua-deep: #06374f;
+  --aqua-primary: #0b6e99;
+  --aqua-bright: #0ea5e9;
+  --aqua-teal: #14b8a6;
+  --aqua-foam: #e6f7fb;
+  --aqua-bg: #f0f9fc;
+  --card-border: #cde9f2;
+}
+
+body {
+  background: var(--aqua-bg);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #163042;
+}
+
+.sidebar {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--aqua-deep) 0%, #095273 60%, #0d748c 100%);
+  color: #fff;
+  box-shadow: 2px 0 12px rgba(6, 55, 79, 0.15);
+}
+
+.sidebar .brand {
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  border-radius: 0.55rem;
+  margin: 0.18rem 0.65rem;
+  padding: 0.58rem 0.85rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  background: rgba(20, 184, 166, 0.25);
+  color: #ffffff;
+  border-left: 3px solid #5eead4;
+}
+
+.aqua-card {
+  background: #ffffff;
+  border: 1px solid var(--card-border);
+  border-radius: 0.85rem;
+  box-shadow: 0 3px 10px rgba(11, 110, 153, 0.06);
+}
+
+.aqua-stat {
+  background: linear-gradient(135deg, #ffffff 0%, #eefaff 100%);
+  border-left: 4px solid var(--aqua-bright);
+}
+
+.aqua-stat.teal {
+  border-left-color: var(--aqua-teal);
+}
+
+.aqua-stat.deep {
+  border-left-color: var(--aqua-deep);
+}
+
+.btn-aqua {
+  background: linear-gradient(135deg, var(--aqua-primary), var(--aqua-teal));
+  border: none;
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-aqua:hover {
+  background: linear-gradient(135deg, var(--aqua-deep), var(--aqua-primary));
+  color: #fff;
+}
+
+.badge-aqua {
+  background-color: var(--aqua-foam);
+  color: var(--aqua-deep);
+  border: 1px solid #99e0f2;
+}
+
+.fish-thumb {
+  width: 84px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--card-border);
+}
+
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.table thead th {
+  background-color: #e6f7fb;
+  color: var(--aqua-deep);
+  font-weight: 600;
+  border-bottom: 2px solid #bae6fd;
+}

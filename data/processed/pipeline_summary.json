@@ -1,0 +1,257 @@
+{
+  "generated_at": "2026-12-10T21:14:57.024578",
+  "counts": {
+    "raw_combined": 13644,
+    "cleaned_integrated": 12876,
+    "ornamental_reference": 250,
+    "experimental_food_fish": 12626,
+    "synthetic_testing": 200,
+    "fwi_retracted_excluded": 1136,
+    "outliers_flagged_in_cleaned": 395
+  },
+  "ds1_access_error": {
+    "url": "https://aquariumcompass.com/dataset",
+    "error": "ConnectionError: Failed to resolve 'aquariumcompass.com' (NameResolutionError / getaddrinfo failed); 0 Wayback Machine snapshots",
+    "fallback_source": "https://huggingface.co/datasets/cboettig/fishbase (FishBase v25.04 Parquet)"
+  },
+  "missing_report_cleaned": [
+    {
+      "Attribute": "Fish Species",
+      "Non_Null_Count": 9095,
+      "Missing_Count": 3781,
+      "Missing_Pct": 29.36
+    },
+    {
+      "Attribute": "Fish Count",
+      "Non_Null_Count": 9532,
+      "Missing_Count": 3344,
+      "Missing_Pct": 25.97
+    },
+    {
+      "Attribute": "Average Body Weight (g)",
+      "Non_Null_Count": 5762,
+      "Missing_Count": 7114,
+      "Missing_Pct": 55.25
+    },
+    {
+      "Attribute": "Average Fish Length (cm)",
+      "Non_Null_Count": 433,
+      "Missing_Count": 12443,
+      "Missing_Pct": 96.64
+    },
+    {
+      "Attribute": "Age (months)",
+      "Non_Null_Count": 12,
+      "Missing_Count": 12864,
+      "Missing_Pct": 99.91
+    },
+    {
+      "Attribute": "Growth Stage",
+      "Non_Null_Count": 6013,
+      "Missing_Count": 6863,
+      "Missing_Pct": 53.3
+    },
+    {
+      "Attribute": "Water Temperature (\u00b0C)",
+      "Non_Null_Count": 12671,
+      "Missing_Count": 205,
+      "Missing_Pct": 1.59
+    },
+    {
+      "Attribute": "pH Level",
+      "Non_Null_Count": 12697,
+      "Missing_Count": 179,
+      "Missing_Pct": 1.39
+    },
+    {
+      "Attribute": "Dissolved Oxygen (mg/L)",
+      "Non_Null_Count": 12448,
+      "Missing_Count": 428,
+      "Missing_Pct": 3.32
+    },
+    {
+      "Attribute": "Ammonia Level (mg/L)",
+      "Non_Null_Count": 6986,
+      "Missing_Count": 5890,
+      "Missing_Pct": 45.74
+    },
+    {
+      "Attribute": "Tank Volume (L)",
+      "Non_Null_Count": 11436,
+      "Missing_Count": 1440,
+      "Missing_Pct": 11.18
+    },
+    {
+      "Attribute": "Feed Type",
+      "Non_Null_Count": 12607,
+      "Missing_Count": 269,
+      "Missing_Pct": 2.09
+    },
+    {
+      "Attribute": "Feed Size (mm)",
+      "Non_Null_Count": 36,
+      "Missing_Count": 12840,
+      "Missing_Pct": 99.72
+    },
+    {
+      "Attribute": "Protein Percentage",
+      "Non_Null_Count": 36,
+      "Missing_Count": 12840,
+      "Missing_Pct": 99.72
+    },
+    {
+      "Attribute": "Uneaten Food Quantity (g)",
+      "Non_Null_Count": 0,
+      "Missing_Count": 12876,
+      "Missing_Pct": 100.0
+    },
+    {
+      "Attribute": "Recommended Feed Quantity (g/day)",
+      "Non_Null_Count": 6896,
+      "Missing_Count": 5980,
+      "Missing_Pct": 46.44
+    },
+    {
+      "Attribute": "Recommended Feeding Frequency (times/day)",
+      "Non_Null_Count": 36,
+      "Missing_Count": 12840,
+      "Missing_Pct": 99.72
+    }
+  ],
+  "missing_report_ornamental": [
+    {
+      "Attribute": "Fish Species",
+      "Non_Null_Count": 250,
+      "Missing_Count": 0,
+      "Missing_Pct": 0.0
+    },
+    {
+      "Attribute": "Fish Count",
+      "Non_Null_Count": 0,
+      "Missing_Count": 250,
+      "Missing_Pct": 100.0
+    },
+    {
+      "Attribute": "Average Body Weight (g)",
+      "Non_Null_Count": 0,
+      "Missing_Count": 250,
+      "Missing_Pct": 100.0
+    },
+    {
+      "Attribute": "Average Fish Length (cm)",
+      "Non_Null_Count": 250,
+      "Missing_Count": 0,
+      "Missing_Pct": 0.0
+    },
+    {
+      "Attribute": "Age (months)",
+      "Non_Null_Count": 0,
+      "Missing_Count": 250,
+      "Missing_Pct": 100.0
+    },
+    {
+      "Attribute": "Growth Stage",
+      "Non_Null_Count": 250,
+      "Missing_Count": 0,
+      "Missing_Pct": 0.0
+    },
+    {
+      "Attribute": "Water Temperature (\u00b0C)",
+      "Non_Null_Count": 249,
+      "Missing_Count": 1,
+      "Missing_Pct": 0.4
+    },
+    {
+      "Attribute": "pH Level",
+      "Non_Null_Count": 249,
+      "Missing_Count": 1,
+      "Missing_Pct": 0.4
+    },
+    {
+      "Attribute": "Dissolved Oxygen (mg/L)",
+      "Non_Null_Count": 0,
+      "Missing_Count": 250,
+      "Missing_Pct": 100.0
+    },
+    {
+      "Attribute": "Ammonia Level (mg/L)",
+      "Non_Null_Count": 0,
+      "Missing_Count": 250,
+      "Missing_Pct": 100.0
+    },
+    {
+      "Attribute": "Tank Volume (L)",
+      "Non_Null_Count": 20,
+      "Missing_Count": 230,
+      "Missing_Pct": 92.0
+    },
+    {
+      "Attribute": "Feed Type",
+      "Non_Null_Count": 250,
+      "Missing_Count": 0,
+      "Missing_Pct": 0.0
+    },
+    {
+      "Attribute": "Feed Size (mm)",
+      "Non_Null_Count": 0,
+      "Missing_Count": 250,
+      "Missing_Pct": 100.0
+    },
+    {
+      "Attribute": "Protein Percentage",
+      "Non_Null_Count": 0,
+      "Missing_Count": 250,
+      "Missing_Pct": 100.0
+    },
+    {
+      "Attribute": "Uneaten Food Quantity (g)",
+      "Non_Null_Count": 0,
+      "Missing_Count": 250,
+      "Missing_Pct": 100.0
+    },
+    {
+      "Attribute": "Recommended Feed Quantity (g/day)",
+      "Non_Null_Count": 0,
+      "Missing_Count": 250,
+      "Missing_Pct": 100.0
+    },
+    {
+      "Attribute": "Recommended Feeding Frequency (times/day)",
+      "Non_Null_Count": 0,
+      "Missing_Count": 250,
+      "Missing_Pct": 100.0
+    }
+  ],
+  "sources_summary": [
+    {
+      "Original Dataset Name": "FWI Farm Data India (ARA Program)",
+      "Data Type": "real_farm_pond",
+      "Environment Type": "Farm Pond",
+      "rows": 12431
+    },
+    {
+      "Original Dataset Name": "FishBase v25.04 (Verified Fallback for Aquarium Compass DNS Failure)",
+      "Data Type": "real_reference",
+      "Environment Type": "Aquarium (Reference)",
+      "rows": 250
+    },
+    {
+      "Original Dataset Name": "MedAID WP2 Task 212 (BreamTemperature)",
+      "Data Type": "experimental",
+      "Environment Type": "Experimental RAS Tank",
+      "rows": 36
+    },
+    {
+      "Original Dataset Name": "MedAID WP2 Task 213 (BreamFrequency)",
+      "Data Type": "experimental",
+      "Environment Type": "Experimental RAS Tank",
+      "rows": 18
+    },
+    {
+      "Original Dataset Name": "SIMTAP Gilthead Seabream Feeding & Growth",
+      "Data Type": "experimental",
+      "Environment Type": "Experimental RAS Tank",
+      "rows": 141
+    }
+  ]
+}
